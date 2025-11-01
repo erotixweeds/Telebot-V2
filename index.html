@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Bot Mini App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <div id="loading" class="page active">
+        <div class="spinner"></div>
+        <p>Connecting to Telegram...</p>
+    </div>
+
+    <div id="app" style="display: none;">
+
+        <div id="page-home" class="page">
+            <header>
+                <h1>Welcome, <span id="user-name">User</span>!</h1>
+            </header>
+            <div class="content">
+                <div class="card">
+                    <h2>Yo! 👋</h2>
+                    <p>Wanna snag some sweet digital accounts? This bot is your magic portal! ✨ We are talking Netflix binges 🍿, Spotify jams 🎶, Disney+ magic ✨, Prime Video thrills 🎬, and even Crunchyroll anime! 🍜</p>
+                    <p>Gamers, get ready for Xbox Live action 🎮, PlayStation Network adventures 🕹️, Steam victories 💻, and Nintendo Online fun! 🍄</p>
+                </div>
+                <div class="card">
+                    <h3>Quick Actions</h3>
+                    <button class="button" data-page="page-gen">Generate Account</button>
+                    <button class="button" data-page="page-shop">Go to Shop</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-gen" class="page">
+            <header>
+                <h1>Generator</h1>
+            </header>
+            <div class="content">
+                <div class="card">
+                    <h2>Free Generator</h2>
+                    <p>Generate from the normal list.</p>
+                    <button class="button gen-button" data-service="Free">Generate (Free)</button>
+                    <button class="button gen-button" data-service="Service">Generate (Service)</button>
+                </div>
+                <div class="card" id="premium-gen-section">
+                    <h2>Premium Generator</h2>
+                    <p>Generate from the premium list.</p>
+                    <button class="button gen-button" data-service="Premium Service">Generate (Premium Service)</button>
+                </div>
+                <div class="card" id="premium-auth-error" style="display: none;">
+                    <h2>Premium Access Required</h2>
+                    <p>You're not authorized to use the premium generator. Head to @HiBRID_BK.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-shop" class="page">
+            <header>
+                <h1>Shop</h1>
+            </header>
+            <div class="content" id="shop-items-container">
+                </div>
+        </div>
+
+        <div id="page-profile" class="page">
+            <header>
+                <h1>My Profile</h1>
+            </header>
+            <div class="content">
+                <div class="card">
+                    <h2>My Balance</h2>
+                    <p class="balance-text"><span id="user-balance">0</span> Credits</p>
+                </div>
+                <div class="card">
+                    <h2>Daily Credits</h2>
+                    <p>Claim your daily bonus!</p>
+                    <button class="button" id="daily-claim-button">Claim 0.5 Credits</button>
+                </div>
+                <div class="card">
+                    <h2>Referrals</h2>
+                    <p>You have <strong id="user-referrals">0</strong> referrals.</p>
+                    <input type="text" id="referral-link" readonly>
+                    <button class="button" id="copy-referral-button">Copy Link</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-stats" class="page">
+            <header>
+                <h1>Bot Statistics</h1>
+            </header>
+            <div class="content">
+                <div class="card stat-card">
+                    <h2>Total Users</h2>
+                    <p id="stats-users">...</p>
+                </div>
+                <div class="card stat-card">
+                    <h2>Total Generations</h2>
+                    <p id="stats-generations">...</p>
+                </div>
+                <div class="card stat-card">
+                    <h2>Credits in Circulation</h2>
+                    <p id="stats-credits">...</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <button class="nav-button active" data-page="page-home">🏠 Home</button>
+            <button class="nav-button" data-page="page-gen">⚡ Gen</button>
+            <button class="nav-button" data-page="page-shop">🛒 Shop</button>
+            <button class="nav-button" data-page="page-profile">👤 Profile</button>
+            <button class="nav-button" data-page="page-stats">📊 Stats</button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
